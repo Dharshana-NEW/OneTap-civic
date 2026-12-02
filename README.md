@@ -1,48 +1,80 @@
 <div align="center">
 
-# 🏛️ NagarSeva — OneTap Civic
+# OneTap Civic (NagarSeva)
 
-**A voice-first, bilingual (Tamil + English) civic complaint management system**
+**A voice-first, bilingual (Tamil and English) civic complaint management system**
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-000000?style=flat&logo=express&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Leaflet](https://img.shields.io/badge/Leaflet.js-199900?style=flat&logo=leaflet&logoColor=white)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=flat&logo=chartdotjs&logoColor=white)
 
 </div>
 
 ---
 
-## 📌 Overview
+## Table of Contents
 
-Reporting civic problems like potholes, garbage and water leakage is often slow and difficult, especially for people who are more comfortable in their local language. **NagarSeva** lets citizens report issues by *speaking or typing in Tamil or English*. The system classifies each complaint, detects its urgency, flags duplicate reports, and presents everything to administrators on a dashboard.
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Key Features](#key-features)
+- [How It Works](#how-it-works)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Future Scope](#future-scope)
+- [Author](#author)
 
-This is my final-year B.E. CSE project, extending my earlier mini project **OneTap Civic**.
+---
 
-## ✨ Key Features
+## Overview
+
+**OneTap Civic (NagarSeva)** is a web-based civic complaint management system that lets citizens report public issues such as garbage overflow, water leakage, damaged roads and faulty street lights by speaking or typing in **Tamil or English**.
+
+The system automatically classifies each complaint, detects how urgent it is, flags duplicate reports of the same issue, and presents everything to administrators on a single dashboard.
+
+This was developed as my **B.E. Computer Science and Engineering mini project**, and the work has been documented as a research paper in IJSREM journal format.
+
+## Problem Statement
+
+Reporting civic problems is often slow and difficult. Many citizens, especially elderly people and those who are not comfortable typing or writing in English, are unable to use conventional complaint forms. As a result, issues go unreported, duplicate complaints overload municipal staff, and urgent problems are not prioritised.
+
+OneTap Civic addresses this with simple voice-first reporting, automatic classification and prioritisation, and duplicate detection.
+
+## Key Features
 
 | Feature | Description |
 |---------|-------------|
-| 🎙️ Voice-first input | Citizens speak their complaint using the Web Speech API |
-| 🌐 Bilingual | Tamil and English support |
-| 🧠 Smart classification | NLP-based categorisation of complaints |
-| 🚨 Priority detection | Sentiment-driven urgency detection, so critical issues surface first |
-| 📍 Duplicate detection | Haversine distance matching to catch repeated reports of the same issue |
-| 🗺️ Map view | Complaints shown on a map with Leaflet.js |
-| 📊 Admin dashboard | Charts (Chart.js) and PDF report export (jsPDF) |
+| Voice-first input | Citizens speak their complaint using the Web Speech API instead of typing |
+| Bilingual support | Complaints can be submitted in Tamil or English |
+| Smart classification | NLP-based categorisation of each complaint |
+| Priority detection | Sentiment-driven urgency detection, so critical issues surface first |
+| Duplicate detection | Haversine distance matching identifies repeated reports of the same issue |
+| Map view | Complaints are plotted on an interactive map using Leaflet.js |
+| Admin dashboard | Analytics charts (Chart.js) and PDF report export (jsPDF) |
 
-## 🛠 Tech Stack
+## How It Works
 
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Backend:** Node.js, Express.js
-- **Libraries:** Leaflet.js, Chart.js, jsPDF
-- **Browser APIs:** Web Speech API
+1. A citizen opens the app and speaks or types a complaint in Tamil or English.
+2. The complaint is classified into a category using NLP.
+3. Sentiment analysis assigns a priority level to the complaint.
+4. The location is compared with existing complaints using the Haversine formula to detect duplicates.
+5. The complaint is stored and shown to administrators on the dashboard and map, where they can review analytics and export reports.
 
-## 📁 Project Structure
+## Tech Stack
+
+| Layer | Technologies |
+|-------|--------------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Libraries | Leaflet.js (maps), Chart.js (charts), jsPDF (PDF export) |
+| Browser APIs | Web Speech API (voice input) |
+
+## Project Structure
 
 ```
-nagarseva/
+OneTap-civic/
 ├── public/
 │   ├── index.html      # Citizen-facing interface
 │   ├── admin.html      # Admin dashboard
@@ -55,12 +87,12 @@ nagarseva/
 └── package.json
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) v16 or later
-- A modern browser (Chrome recommended for voice input)
+- A modern browser (Chrome is recommended for voice input)
 
 ### Installation and run
 
@@ -76,20 +108,22 @@ npm install
 node server.js
 ```
 
-Then open the local address shown in the terminal (usually `http://localhost:3000`) in your browser.
+Then open the local address shown in the terminal in your browser.
 
-> **Note:** The `data/` and `uploads/` folders are excluded from this repository to protect user and admin information, so you may need to create them locally before the first run.
+> **Note:** The `data/` and `uploads/` folders are excluded from this repository to protect user and admin information. Create them locally before the first run if they do not exist.
 
-## 🗺 Roadmap
+## Future Scope
 
-- [ ] AI-based root cause analysis of recurring complaints
-- [ ] Before/after image verification to confirm resolution
-- [ ] Python/Flask microservice for advanced NLP
-- [ ] Google Cloud Speech-to-Text for improved Tamil voice recognition
+This mini project is being extended into **NagarSeva 2.0**, my final-year project, which plans to add:
 
-## 👤 Author
+- AI-based root cause analysis of recurring complaints
+- Before-and-after image verification to confirm resolution
+- A conversational voice assistant for illiterate and low-literacy citizens
+- Improved Tamil voice recognition
 
-**Dharshana**
-Final-year B.E. CSE, Avinashilingam Institute for Home Science and Higher Education, Coimbatore
+## Author
 
-[GitHub](https://github.com/Dharshana-NEW)
+**Dharshana R**
+B.E. Computer Science and Engineering, Avinashilingam Institute for Home Science and Higher Education, Coimbatore
+
+[LinkedIn](https://linkedin.com/in/dharshanarajasekaran-47b5b02b1) | [GitHub](https://github.com/Dharshana-NEW)
